@@ -84,6 +84,21 @@ export const projects = [
   },
 ];
 
+export const experience = [
+  {
+    role: "AI Engineer Intern",
+    company: "Infomatics Corp",
+    period: "Nov 2026 — Present",
+    description:
+      "Building an AI-powered resume screening tool that evaluates candidate profiles against job requirements and generates ATS scores to help recruiters shortlist faster.",
+    highlights: [
+      "Developing the scoring pipeline that parses resumes and matches skills, experience, and keywords against job descriptions.",
+      "Using LLMs to produce ATS compatibility scores along with clear, explainable feedback for each profile.",
+      "Working across the stack to integrate the screening engine into a recruiter-facing workflow.",
+    ],
+  },
+];
+
 export const education = [
   {
     degree: "B.Sc. in Computer Science",
