@@ -108,3 +108,37 @@ export const education = [
       "Graduated with a foundation in software engineering, data structures, and systems design.",
   },
 ];
+
+// Knowledge base for the "Fit Check" job-description matcher.
+// `where` explains where the skill was actually used — shown to recruiters.
+export const fitSkills = [
+  { name: "React", aliases: ["react", "react.js", "reactjs"], where: "Cortex, BoardCollab" },
+  { name: "TypeScript", aliases: ["typescript"], where: "Frontend work" },
+  { name: "JavaScript", aliases: ["javascript", "js", "es6", "ecmascript"], where: "Every frontend I ship" },
+  { name: "HTML & CSS", aliases: ["html", "html5", "css", "css3", "responsive"], where: "Every frontend I ship" },
+  { name: "Tailwind CSS", aliases: ["tailwind", "tailwindcss", "tailwind css"], where: "This portfolio" },
+  { name: "Redux", aliases: ["redux", "state management"], where: "Frontend state" },
+  { name: "Python", aliases: ["python", "python3"], where: "FastAPI backends, AI pipelines" },
+  { name: "FastAPI", aliases: ["fastapi"], where: "Cortex, BoardCollab" },
+  { name: "REST APIs", aliases: ["rest", "restful", "rest api", "rest apis", "api design", "apis"], where: "Cortex, BoardCollab" },
+  { name: "GraphQL", aliases: ["graphql"], where: "API work" },
+  { name: "WebSockets", aliases: ["websocket", "websockets", "real-time", "realtime", "socket"], where: "BoardCollab" },
+  { name: "PostgreSQL", aliases: ["postgres", "postgresql", "sql", "relational database", "rdbms"], where: "Cortex" },
+  { name: "MongoDB", aliases: ["mongodb", "mongo", "nosql"], where: "Side projects" },
+  { name: "Redis", aliases: ["redis", "caching"], where: "Caching & queues" },
+  { name: "Docker", aliases: ["docker", "containers", "containerization"], where: "Deployments" },
+  { name: "AWS", aliases: ["aws", "amazon web services", "ec2", "s3", "lambda", "cloud"], where: "Deployments" },
+  { name: "Git", aliases: ["git", "github", "version control"], where: "Daily" },
+  { name: "CI/CD", aliases: ["ci/cd", "ci / cd", "continuous integration", "github actions", "devops"], where: "Deploy pipelines" },
+  { name: "LLMs", aliases: ["llm", "llms", "openai", "gpt", "generative ai", "genai", "prompt engineering", "ai", "machine learning", "nlp"], where: "Infomatics Corp ATS scorer" },
+  { name: "RAG", aliases: ["rag", "retrieval augmented", "retrieval-augmented", "vector database", "embeddings", "langchain"], where: "Cortex" },
+  { name: "Full Stack", aliases: ["full stack", "full-stack", "fullstack", "end-to-end", "frontend", "backend", "front-end", "back-end"], where: "Everything above" },
+];
+
+// Technologies I haven't listed — detected so the result stays honest.
+export const fitGaps = [
+  "java", "spring", "kotlin", "c#", ".net", "golang", "rust", "ruby", "rails",
+  "php", "laravel", "angular", "vue", "svelte", "next.js", "nextjs", "node.js", "nodejs",
+  "express", "django", "flask", "kubernetes", "k8s", "terraform", "azure", "gcp",
+  "kafka", "elasticsearch", "swift", "flutter", "react native", "scala", "c++",
+];
