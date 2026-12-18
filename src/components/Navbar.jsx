@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { profile } from "../data/content";
 
@@ -15,6 +16,19 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const sections = links.map((l) => document.querySelector(l.href)).filter(Boolean);
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActive(`#${e.target.id}`));
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -47,13 +61,22 @@ export default function Navbar() {
           ))}
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-white/5 bg-white/[0.02] p-1 lg:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted transition-colors hover:text-white"
+              className={`relative isolate rounded-full px-3 py-1.5 text-sm transition-colors ${
+                active === link.href ? "text-white" : "text-muted hover:text-white"
+              }`}
             >
+              {active === link.href && (
+                <motion.span
+                  layoutId="nav-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  className="absolute inset-0 -z-10 rounded-full border border-cyan-400/30 bg-gradient-to-r from-blue-500/20 via-cyan-500/15 to-teal-400/20"
+                />
+              )}
               {link.label}
             </a>
           ))}
@@ -61,13 +84,13 @@ export default function Navbar() {
 
         <a
           href="#contact"
-          className="hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-ink transition-transform hover:scale-105 md:inline-block"
+          className="hidden rounded-full bg-white px-4 py-2 text-sm font-medium text-ink transition-transform hover:scale-105 lg:inline-block"
         >
           Let's talk
         </a>
 
         <button
-          className="text-white md:hidden"
+          className="text-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -76,7 +99,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-line bg-ink/95 backdrop-blur-xl md:hidden">
+        <div className="border-t border-line bg-ink/95 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col gap-1 px-6 py-4">
             {links.map((link) => (
               <a

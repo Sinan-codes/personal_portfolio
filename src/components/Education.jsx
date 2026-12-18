@@ -1,14 +1,15 @@
 import { motion } from "framer-motion";
 import { education } from "../data/content";
 import SectionHeading from "./SectionHeading";
+import TimelineRail, { TimelineDot } from "./TimelineRail";
 
 export default function Education() {
   return (
     <section id="education" className="relative px-6 py-28">
       <div className="mx-auto max-w-4xl">
-        <SectionHeading eyebrow="Education" title="Where I've studied" />
+        <SectionHeading index="05" eyebrow="Education" title="Where I've studied" />
 
-        <div className="relative border-l border-line pl-8">
+        <TimelineRail>
           {education.map((item, i) => (
             <motion.div
               key={item.degree + item.period}
@@ -18,7 +19,7 @@ export default function Education() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
               className="relative pb-12 last:pb-0"
             >
-              <span className="absolute -left-[calc(2rem+5px)] top-1.5 h-2.5 w-2.5 rounded-full bg-gradient-to-br from-blue-500 to-teal-400 ring-4 ring-ink" />
+              <TimelineDot />
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-display text-lg font-semibold text-white">
                   {item.degree}
@@ -35,7 +36,7 @@ export default function Education() {
               </p>
             </motion.div>
           ))}
-        </div>
+        </TimelineRail>
       </div>
     </section>
   );

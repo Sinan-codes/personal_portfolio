@@ -1,3 +1,4 @@
+import { MotionConfig } from "framer-motion";
 import About from "./components/About";
 import BackgroundFX from "./components/BackgroundFX";
 import Contact from "./components/Contact";
@@ -15,7 +16,7 @@ import Terminal from "./components/Terminal";
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <CustomCursor />
       <ScrollProgress />
       <BackgroundFX />
@@ -32,7 +33,7 @@ function App() {
       </main>
       <Footer />
       <Terminal />
-    </>
+    </MotionConfig>
   );
 }
 

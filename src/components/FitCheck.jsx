@@ -131,6 +131,7 @@ export default function FitCheck() {
     <section id="fit" className="relative px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          index="06"
           eyebrow="Hiring?"
           title={
             <>

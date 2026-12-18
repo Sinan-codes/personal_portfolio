@@ -83,6 +83,7 @@ export default function Projects() {
     <section id="projects" className="relative px-6 py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
+          index="04"
           eyebrow="Selected work"
           title="Projects I've built"
           description="A mix of full stack products and tools. Placeholder details for now — swap in your real projects, links, and screenshots."
